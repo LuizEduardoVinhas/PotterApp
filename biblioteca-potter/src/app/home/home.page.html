@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Biblioteca Harry Potter</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-button expand="block" (click)="buscarLivros()" [disabled]="loading">
+    Buscar Livros
+  </ion-button>
+
+  <div class="ion-text-center ion-margin-top" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-card color="danger" *ngIf="errorMessage">
+    <ion-card-header>
+      <ion-card-title>Erro na requisição</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      {{ errorMessage }}
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list *ngIf="!loading && livros.length > 0">
+    <ion-item
+      button
+      *ngFor="let livro of livros"
+      (click)="selecionarLivro(livro)"
+    >
+      <ion-label>
+        <h2>{{ livro.title }}</h2>
+        <p>{{ extrairAno(livro.releaseDate) }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-card *ngIf="livroSelecionado">
+    <img
+      [src]="livroSelecionado.cover"
+      [alt]="'Capa do livro ' + livroSelecionado.title"
+      class="capa-livro"
+    />
+    <ion-card-header>
+      <ion-card-title>{{ livroSelecionado.title }}</ion-card-title>
+      <ion-card-subtitle>
+        Ano de Publicação: {{ extrairAno(livroSelecionado.releaseDate) }}
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Páginas:</strong> {{ livroSelecionado.pages }}</p>
+      <p class="ion-margin-top">{{ livroSelecionado.description }}</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

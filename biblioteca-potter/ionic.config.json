@@ -1,0 +1,7 @@
+{
+  "name": "biblioteca-potter",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
